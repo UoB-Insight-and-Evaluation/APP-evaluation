@@ -1,289 +1,53 @@
 ================================================================================
-TITLE: Mental Health Advisory Service (MHAS) CORE Outcome Measure Analysis:
-       Analysis Script and Synthetic Test Data
+APP Impact Evaluations: 2025/26
 ================================================================================
 
 1. OVERVIEW
 --------------------------------------------------------------------------------
-This deposit contains the R analysis script accompanying the University of
-Bristol Mental Health Advisory Service (MHAS) outcome evaluation report 2025/2026.
-
-The script analyses Clinical Outcomes in Routine Evaluation (CORE) data
-collected during MHAS appointments and performs a series of analyses to:
-
-  1) Assess patterns of CORE measure completion and missing data.
-  2) Describe service utilisation, attendance, and engagement.
-  3) Model changes in CORE scores over successive appointments using
-     linear mixed-effects models.
-  4) Compare first and last recorded CORE scores among students with
-     multiple completed measures.
-
-The analysis combines descriptive statistics, logistic regression, and
-longitudinal mixed-effects modelling to examine factors associated with CORE
-completion and changes in psychological distress over time.
-
-Associated Project:
-Mental Health Advisory Service (MHAS) Outcome Monitoring and Evaluation
-
-Authors / Contact:
-Insight and Evaluation Team, University of Bristol
-uob-evaluation@bristol.ac.uk
+This folder contains analysis code and supporting synthetic datasets accompanying the University of Bristol's Access and Participation Plan (APP) impact evaluation reports for the 2025/26 reporting year.
+The materials support methodological transparency by making the analytical approaches used in the evaluations publicly accessible. Each evaluation has its own folder containing relevant scripts, synthetic datasets and documentation.
 
 
-2. DATA AVAILABILITY & SYNTHETIC DATA NOTICE
+
+2. Evaluations
 --------------------------------------------------------------------------------
-* Restricted Source Data:
-  The original MHAS dataset contains sensitive, individual-level health and
-  wellbeing information and cannot be shared publicly under UK GDPR, UK Data
-  Protection legislation, and University of Bristol data governance policies.
+* Mental Health Advisory Service (MHAS): Analysis of Clinical Outcomes in Routine Evaluation (CORE) measures to examine form completion, service engagement and changes in psychological distress over time.
 
-* Synthetic Test Data:
-  The included CSV file ("dummy_MHAS_CORE_data.csv") contains synthetic data
-  created to mirror the structure and variable formats of the original MHAS
-  dataset.
+* Contextual and Guaranteed Offers Evaluation: Analysis of applications and offers across multiple admissions cycles for contextual and guaranteed offer eligible applications. The scripts analyse application and offer rates across two applicant groups: Index of Multiple Deprivation (IMD) and Access to Higher Education (Access to HE) diploma applicants.
 
-* Purpose of Synthetic Data:
-  The synthetic dataset is provided solely to:
-    - Demonstrate the required input schema.
-    - Allow users to execute the analysis script end-to-end.
-    - Verify that the analytical workflow operates correctly.
+Additional evaluations may be added as supporting materials become available.
 
-* IMPORTANT:
-  Running the script on the synthetic dataset produces placeholder results
-  for testing purposes only and WILL NOT reproduce the findings obtained from
-  the original MHAS dataset.
-
-
-3. FILE INVENTORY
+3. FOLDER CONTENTS
 --------------------------------------------------------------------------------
-Ensure all files listed below are saved in the same working directory before
-running the script.
+Each evaluation folder typically contains:
 
-  * README.txt
-      This documentation file.
+* Analysis scripts: Code implementing the statistical analyses described in the    associated evaluation report.
+* Synthetic datasets: Artificially generated data reflecting the structure and     variable formats of the original evaluation datasets.
+* README.md: Documentation of the evaluation, analytical methods, data
+  structure, software requirements and instructions for running the code.
 
-  * MHAS_CORE_Outcome_Analysis.R
-      R script performing data preparation, missing data assessment,
-      descriptive analyses, mixed-effects modelling, model diagnostics,
-      and longitudinal outcome analyses.
+Contents may vary according to the methods used in each evaluation.
 
-  * dummy_MHAS_CORE_data.csv
-      Synthetic dataset matching the structure of the MHAS CORE outcome
-      monitoring data.
-
-
-4. DATA DICTIONARY (INPUT SCHEMA)
+4. DATA AVAILABILITY AND REPRODUCIBILITY
 --------------------------------------------------------------------------------
+Original evaluation datasets may contain sensitive or confidential individual-level information and are not shared publicly where disclosure would be inappropriate.
 
-  * id
-      Character or numeric.
-      Unique student identifier.
+Where provided, synthetic datasets allow users to:
+* Examine the analytical approaches used.
+* Run and test the accompanying scripts.
+* Understand the required input data structure.
+* Adapt the methods for other evaluation contexts.
 
-  * therapist
-      Character.
-      Therapist providing support.
+**Important:** Synthetic datasets do not contain the original evaluation        observations. Analyses using them will not reproduce the findings               presented in the published reports. Any results generated from synthetic        data are illustrative and should not be interpreted as substantive               evaluation findings.
 
-  * score
-      Numeric.
-      CORE questionnaire score.
-
-  * formtype
-      Character.
-      Type of CORE questionnaire administered
-      (e.g. CORE-10, CORE-34).
-
-  * status
-      Character.
-      Appointment attendance status.
-
-      Values:
-      - Attended
-      - DNA
-      - Cancelled by client
-      - Cancelled by service
-
-  * stage
-      Character.
-      Treatment stage at which the CORE measure was collected.
-
-      Example values:
-        - A Assessment
-        - D During Therapy
-        - L Last Session
-
-  * dateformgiven
-      Date.
-      Date the CORE questionnaire was sent to client. 
-      It is typically at 2 pm the day before the appointment; 
-      clients fill in the form at the start of the appt if not 
-      completed beforehand.
-
-
-5. ANALYSES PERFORMED
+5. USING THE MATERIALS
 --------------------------------------------------------------------------------
+1. Open the evaluation folder
+2. Read its readme.md for evaluation-specific information
+3. Download the relevant scripts and synthetic datasets.
+4. Follow the instructions to run the analysis using the specified software and packages.
 
-5.1 Data Preparation
-
-The script:
-
-  * Standardises variable names.
-  * Creates attendance categories.
-  * Generates within-student session numbers.
-  * Calculates time gaps between appointments.
-  * Creates appointment interval categories.
-  * Recodes treatment stage variables.
-
-5.2 Missing Data Assessment
-
-A logistic regression model is fitted to identify factors associated with
-successful completion of a CORE measure.
-
-Predictor variables include:
-
-  * Session number
-  * Attendance status
-  * Treatment stage
-  * CORE form type
-
-Outputs include:
-
-  * Completion rates
-  * Odds ratios
-  * Confidence intervals
-  * Completion rate figures
-
-5.3 Descriptive Statistics
-
-The script produces summaries of:
-
-  * Number of students
-  * Number of therapists
-  * Session volumes
-  * Attendance patterns
-  * CORE completion rates
-  * Sessions attended per student
-  * Attendance rates
-  * Time between appointments
-  * CORE score distributions
-
-5.4 Longitudinal Outcome Modelling
-
-A series of linear mixed-effects models are fitted to assess longitudinal
-changes in CORE scores.
-
-Model development includes:
-
-  * Session effects
-  * Random effects for students
-  * Therapist-level clustering
-  * Form type effects
-  * Attendance status effects
-  * Treatment stage effects
-  * Time-gap effects
-  * Session-by-attendance interactions
-
-5.5 Model Diagnostics
-
-Diagnostics are conducted on the final model to assess:
-
-  * Residual normality
-  * Homoscedasticity
-  * Random-effects assumptions
-  * Variance components
-  * Model convergence
-
-5.6 Secondary Analysis
-
-For students with two or more recorded CORE measures:
-
-  * First and last scores are identified.
-  * Change scores are calculated.
-  * Distributional assumptions are assessed.
-  * Wilcoxon signed-rank tests are performed.
-  * Effect sizes are estimated.
-  * Supporting visualisations are produced.
-
-
-6. OUTPUTS
---------------------------------------------------------------------------------
-The script generates statistical summaries, model outputs, and figures
-including:
-
-  * CORE completion summaries
-  * Missingness model results
-  * Odds ratios and confidence intervals
-  * Therapist completion rate summaries
-  * Attendance summaries
-  * Session summaries
-  * CORE score summaries
-  * Mixed-effects model results
-  * Model comparison statistics
-  * Model diagnostics
-  * First-versus-last score analyses
-
-Figures produced include:
-
-  * Completion rate by session number
-  * Missingness odds ratio plot
-  * Therapist completion rate plot
-  * Attendance rate distribution plot
-  * Individual score trajectory plot
-  * Mixed-effects coefficient plot
-  * First-versus-last score plot
-
-
-7. SOFTWARE & PACKAGE REQUIREMENTS
---------------------------------------------------------------------------------
-The script was developed and tested using:
-
-  * R version: R 4.5.1
-
-Required R packages:
-
-      - dplyr
-      - tidyr
-      - lme4
-      - lmerTest
-      - ggeffects
-      - broom.mixed
-      - ggplot2
-      - rstatix
-      - ggthemes
-      - scales
-
-
-To install the required packages in R, run:
-
-install.packages(c(
-  "dplyr",
-  "tidyr",
-  "lme4",
-  "lmerTest",
-  "ggeffects",
-  "broom.mixed",
-  "ggplot2",
-  "rstatix",
-  "ggthemes",
-  "scales"
-))
-
-
-8. INSTRUCTIONS TO RUN THE CODE
---------------------------------------------------------------------------------
-1. Download all files into a single folder.
-
-2. Open RStudio and set the working directory to that folder.
-
-3. Open and run MHAS_CORE_Outcome_Analysis.R from top to bottom.
-
-4. By default, the script should be configured to read:
-
-      "dummy_MHAS_CORE_data.csv"
-
-5. Review the generated statistical outputs and figures.
-
-
-9. LICENCE
+6. LICENCE
 --------------------------------------------------------------------------------
 Repository's standard open re-use terms:
 
@@ -292,10 +56,14 @@ Repository's standard open re-use terms:
 Copyright:
 University of Bristol.
 
-10. CITATION
---------------------------------------------------------------------------------
-When referencing or adapting these materials, please acknowledge:
+These materials are shared to support methodological transparency and reproducibility. Refer to the main repository for applicable licensing information. Public availability alone does not grant permission for unrestricted reuse.
 
-University of Bristol, Insight and Evaluation Team (2026). Mental Health 
-Advisory Service (MHAS): CORE Outcome Measure Analysis. Analysis code and 
-synthetic data.
+7. CONTACT
+--------------------------------------------------------------------------------
+Insight and Evaluation Team  
+University of Bristol  
+uob-evaluation@bristol.ac.uk
+
+8. Further information
+--------------------------------------------------------------------------------
+These materials form part of the University of Bristol's Access and Participation Plan evaluation programme. See the main APP-evaluation repository for materials from other reporting years.
