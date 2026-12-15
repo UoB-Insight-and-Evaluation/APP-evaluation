@@ -1,6 +1,6 @@
 # APP-evaluation
 
-**Analysis code and synthetic datasets supporting the University of Bristol's annual Access and Participation Plan (APP) impact evaluation reports.**
+**Analysis code and synthetic datasets supporting the University of Bristol's annual Access and Participation Plan (APP) evaluation reports.**
 
 ## Overview
 
@@ -40,7 +40,7 @@ Each reporting year may contain:
 
 ## Data availability and reproducibility
 
-The original datasets used in APP impact evaluations may contain sensitive or confidential individual-level information and are not made publicly available where disclosure would be inappropriate.
+The original datasets used in APP impact evaluations may contain sensitive or confidential individual-level information and are not made publicly available.
 
 Where appropriate, synthetic datasets are provided to demonstrate analytical methods without disclosing restricted information. These materials allow users to:
 
